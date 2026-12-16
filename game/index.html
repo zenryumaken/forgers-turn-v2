@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE FORGER'S TURN — 24 scenes, 218 differences, the twin turns 15° every find</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true">15°</div>
+      <div>
+        <h1>THE FORGER'S TURN</h1>
+        <p id="tagline">24 scenes · 218 differences · the twin turns 15° every find · accuse the forger</p>
+      </div>
+    </div>
+    <div id="stats" role="status" aria-label="Game statistics">
+      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="stat-score">0</span></div>
+      <div class="stat"><span class="stat-label">COMBO</span><span class="stat-value" id="stat-combo">×1</span></div>
+      <div class="stat"><span class="stat-label">TIME</span><span class="stat-value" id="stat-time">00:00</span></div>
+      <div class="stat stat-found"><span class="stat-label">FOUND</span><span class="stat-value" id="stat-found">0/6</span></div>
+    </div>
+  </header>
+
+  <!-- ============ PLAY VIEW ============ -->
+  <main id="view-play">
+    <section class="panel" aria-label="Original painting">
+      <div class="panel-head">
+        <span class="panel-tag tag-orig">ORIGINAL</span>
+        <span class="panel-scene" id="scene-name-left">The Turning Gallery</span>
+      </div>
+      <canvas id="canvas-orig" width="1000" height="880"></canvas>
+      <div class="panel-foot">The truth. Study it — then interrogate the twin.</div>
+    </section>
+
+    <section id="turn-column" aria-label="Turn wheel and controls">
+      <canvas id="wheel" width="300" height="300"></canvas>
+      <div id="angle-readout">TWIN AT <strong id="angle-value">0°</strong></div>
+      <p id="turn-note">Every find turns the twin <strong>+15°</strong>.<br>It never turns back.</p>
+      <div id="remain-box"><span id="remain-count">6</span><small>differences<br>still hiding</small></div>
+      <button id="btn-hint" class="btn btn-hint" type="button">Hint <span>−50</span></button>
+      <button id="btn-accuse" class="btn btn-accuse" type="button" disabled>Accuse the forger</button>
+      <button id="btn-gallery" class="btn btn-ghost" type="button">Scene gallery</button>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section class="panel" aria-label="Forged twin painting">
+      <div class="panel-head">
+        <span class="panel-tag tag-twin">THE TWIN</span>
+        <span class="panel-scene" id="scene-name-right">forged copy — turning</span>
+      </div>
+      <canvas id="canvas-twin" width="1000" height="880"></canvas>
+      <div class="panel-foot">Click a difference in either painting to ring it.</div>
+    </section>
+  </main>
+
+  <section id="casefile" aria-label="Case file">
+    <div id="casefile-head">
+      <span id="casefile-title">CASE FILE</span>
+      <span id="casefile-scene">Scene 1 of 24 — The Turning Gallery</span>
+      <span id="casefile-note"></span>
+    </div>
+    <ol id="casefile-list"></ol>
+  </section>
+
+  <!-- ============ GALLERY VIEW ============ -->
+  <main id="view-gallery" hidden>
+    <div id="gallery-head">
+      <div>
+        <h2>The 24 Forged Scenes</h2>
+        <p id="gallery-progress">0 of 24 cases closed · 0 of 218 differences found</p>
+      </div>
+      <button id="btn-back-play" class="btn btn-ghost" type="button">Back to the paintings</button>
+    </div>
+    <div id="gallery-grid"></div>
+  </main>
+
+  <!-- ============ ACCUSE VIEW ============ -->
+  <main id="view-accuse" hidden>
+    <div id="accuse-head">
+      <div>
+        <h2 id="accuse-title">Accuse the Forger</h2>
+        <p id="accuse-sub">Every difference is ringed. One suspect painted the twin.</p>
+      </div>
+      <div id="clue-card">
+        <canvas id="clue-print" width="160" height="160"></canvas>
+        <div>
+          <span class="clue-label">INK CLUE FROM THE TWIN'S EDGE</span>
+          <strong id="clue-ink">violet ink</strong>
+          <span id="clue-text">A fingerprint in the forger's own ink, left in the wet paint.</span>
+        </div>
+      </div>
+    </div>
+    <div id="accuse-grid"></div>
+    <p id="accuse-message" role="status"></p>
+  </main>
+
+  <!-- ============ WIN OVERLAY ============ -->
+  <div id="overlay-win" hidden>
+    <div id="win-card">
+      <div id="win-stamp">CASE<br>CLOSED</div>
+      <h2 id="win-title">The forger is caught!</h2>
+      <p id="win-detail"></p>
+      <div id="win-stars" aria-label="Stars earned"></div>
+      <div id="win-actions">
+        <button id="btn-next-scene" class="btn btn-accuse" type="button">Next scene</button>
+        <button id="btn-win-gallery" class="btn btn-ghost" type="button">Scene gallery</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="autotest" hidden></div>
+</div>
+<script src="src/scenes.js"></script>
+<script src="src/render.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
